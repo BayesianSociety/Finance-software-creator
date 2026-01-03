@@ -1,0 +1,77 @@
+{
+  "project_name": "Finance Dashboard",
+  "roles": [
+    {
+      "name": "Project Manager",
+      "required_outputs": [
+        "plan/requirements.md",
+        "plan/TEST.md",
+        "plan/agent_tasks.md"
+      ],
+      "success_checks": [
+        "Requirements capture all listed frontend, backend, and data constraints",
+        "TEST.md enumerates every API endpoint with method + path",
+        "Agent task breakdown covers Designer, Data Scanner, Frontend, Backend, Tester work items"
+      ]
+    },
+    {
+      "name": "Designer",
+      "required_outputs": [
+        "design/ui_spec.md"
+      ],
+      "success_checks": [
+        "Spec covers multi-page dashboard layout, navigation, and data presentation for issuer listings and comparison metrics",
+        "States how filters, item selection, and summary metrics appear for users"
+      ]
+    },
+    {
+      "name": "Data Scanner",
+      "required_outputs": [
+        "plan/issuers_index.json"
+      ],
+      "success_checks": [
+        "Scans every infotable.xml in Unified_ver1/data and aggregates issuer data with cik, period, issuer counts, issuer names",
+        "Includes latest-period comparison values by incorporating Unified_ver1/period_comparison.csv data"
+      ]
+    },
+    {
+      "name": "Frontend Developer",
+      "required_outputs": [
+        "frontend/index.html",
+        "frontend/styles.css",
+        "frontend/app.js"
+      ],
+      "success_checks": [
+        "Implements multi-page or multi-view dashboard that consumes backend endpoints and displays issuer lists, filters, search, selection details, and comparison metrics",
+        "Uses accessible, framework-free HTML/CSS/JS suitable for beginners"
+      ]
+    },
+    {
+      "name": "Backend Developer",
+      "required_outputs": [
+        "backend/server.js"
+      ],
+      "success_checks": [
+        "Provides Node.js server with CORS enabled, GET /health, and all API endpoints enumerated in TEST.md",
+        "Serves issuer index data, detail lookups, and comparison metrics entirely from in-memory structures populated from plan/issuers_index.json"
+      ]
+    },
+    {
+      "name": "Tester",
+      "required_outputs": [
+        "tests/TEST_PLAN.md"
+      ],
+      "success_checks": [
+        "Covers manual or automated steps for each endpoint listed in TEST.md, including /health and data endpoints",
+        "Verifies frontend data usage assumptions (filters, searches, detail view) via backend responses"
+      ]
+    }
+  ],
+  "global_constraints": [
+    "No external databases; use in-memory storage",
+    "Implement multiple dashboard views/pages with issuer listing, filtering, search, selection, comparison metrics",
+    "Keep files small, readable, framework-free, and saved under clearly named folders",
+    "Document backend endpoints explicitly in TEST.md",
+    "Data Scanner must write plan/issuers_index.json from Unified_ver1 data before backend/frontend rely on it"
+  ]
+}

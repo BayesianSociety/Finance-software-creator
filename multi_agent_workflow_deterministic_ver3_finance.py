@@ -1318,49 +1318,51 @@ async def step_docs_and_runbook() -> None:
 async def main() -> None:
     ensure_dirs()
 
-task_list = """
-Goal: Build a small financial analysis application (single-page dashboard) powered by locally stored SEC 13F infotable.xml data.
+    task_list = """
+    Goal: Build a small financial analysis application (single-page dashboard) powered by locally stored SEC 13F infotable.xml data.
 
-High-level requirements:
-- A single-page frontend dashboard for exploring issuer data extracted from 13F infotable.xml.
-- The dashboard must support:
-  - Viewing all issuer-index items (cik + period + issuer_count)
-  - Filtering by cik
-  - Filtering by period
-  - Searching issuer names (case-insensitive substring)
-  - Selecting an item to view the full issuer list for that cik+period
-  - Showing basic summary metrics (total items, total unique issuers, number of errors) if feasible
+    High-level requirements:
+    - A multiple-page frontend dashboard for exploring issuer data extracted from 13F infotable.xml and period_comparison.csv file.
+    - The dashboard must support:
+      - Viewing all issuer-index items (cik + period + issuer_count)
+      - Filtering by cik
+      - Filtering by period
+      - Searching issuer names (case-insensitive substring)
+      - Selecting an item to view the full issuer list for that cik+period
+      - Showing basic summary metrics (total items, total unique issuers, number of errors) if feasible
+      - It must show the outcomes of the comparison between the latest period and the previous period which can be found inside the period_comparison.csv file
 
-Backend requirements:
-- Minimal Node.js server with Cross-Origin Resource Sharing enabled for local development.
-- Must include GET /health.
-- Must include financial analysis endpoints and list them explicitly in TEST.md using method + path lines.
-  Example endpoints you may choose to require in TEST.md:
-  - GET /api/index
-  - GET /api/items
-  - GET /api/item
-  - POST /api/analyze
+    Backend requirements:
+    - Minimal Node.js server with Cross-Origin Resource Sharing enabled for local development.
+    - Must include GET /health.
+    - Must include financial analysis endpoints and list them explicitly in TEST.md using method + path lines.
+      Example endpoints you may choose to require in TEST.md:
+      - GET /api/index
+      - GET /api/items
+      - GET /api/item
+      - POST /api/analyze
 
-NEW data integration requirement:
-- There is a local folder Unified_ver1/data/ containing SEC 13F infotable.xml files organized as:
-  Unified_ver1/data/<CIK10>/<PERIOD_OR_ACCESSION>/infotable.xml
-- A dedicated Data Scanner agent must scan all available infotable.xml and extract <nameOfIssuer> values.
-- The Data Scanner must write plan/issuers_index.json.
-- The frontend must display issuer values grouped with their period folder name in a right-side panel.
+    NEW data integration requirement:
+    - There is a local folder Unified_ver1/data/ containing SEC 13F infotable.xml files organized as:
+      Unified_ver1/data/<CIK10>/<PERIOD_OR_ACCESSION>/infotable.xml
+    - There is also a local file in the Unified_ver1/period_comparison.csv which already contains the comparison of the latest values.
+    - A dedicated Data Scanner agent must scan all available infotable.xml and extract all values values, even the ones occuring sparsely.
+    - The Data Scanner must write plan/issuers_index.json.
+    - The frontend must display issuer values.
 
-Roles:
-- Project Manager: write requirements, tests (including endpoint contract lines), and agent task breakdown.
-- Designer: create a one-page UI/UX specification for the financial dashboard.
-- Data Scanner: scan Unified_ver1/data and write plan/issuers_index.json (do not change this behavior).
-- Frontend Developer: implement the financial dashboard in static HTML, including issuer right-side panel.
-- Backend Developer: implement the backend endpoints listed in TEST.md.
-- Tester: write a test plan (and optional script) that covers every endpoint listed in TEST.md.
+    Roles:
+    - Project Manager: write requirements, tests (including endpoint contract lines), and agent task breakdown.
+    - Designer: create a multiple-page UI/UX specification for the financial dashboard.
+    - Data Scanner: scan Unified_ver1/data and period_comparison.csv and write plan/issuers_index.json (do not change this behavior).
+    - Frontend Developer: implement the financial dashboard in static HTML.
+    - Backend Developer: implement the backend endpoints listed in TEST.md.
+    - Tester: write a test plan (and optional script) that covers every endpoint listed in TEST.md.
 
-Constraints:
-- No external database—memory storage is fine.
-- Keep everything readable for beginners; no frameworks required.
-- All outputs should be small files saved in clearly named folders.
-""".strip()
+    Constraints:
+    - No external database—memory storage is fine.
+    - Keep everything readable for beginners; no frameworks required.
+    - All outputs should be small files saved in clearly named folders.
+    """.strip()
 
     write_manifest("Initial manifest before pipeline run")
     await step_plan(task_list)
